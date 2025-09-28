@@ -60,5 +60,9 @@ COPY docker/nginx.conf /etc/nginx/nginx.conf
 # Expose port 80
 EXPOSE 80
 
+# Set environment variables
+ENV APP_ENV=production
+ENV APP_DEBUG=false
+
 # Start nginx and php-fpm
 CMD ["sh", "-c", "php-fpm -D && nginx -g 'daemon off;'"]

@@ -1,0 +1,20 @@
+{
+  "name": "React Redux Laravel Project",
+  "description": "Laravel application with React frontend",
+  "image": "php:8.2-fpm-alpine",
+  "ports": [
+    {
+      "containerPort": 80,
+      "protocol": "tcp"
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "DB_CONNECTION": "mysql"
+  },
+  "healthCheck": {
+    "path": "/",
+    "port": 80
+  }
+}
