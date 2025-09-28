@@ -1,16 +1,16 @@
 version: '3.8'
 
 services:
-  backend:
+  app:
     build:
-      context: ./backend
+      context: .
       dockerfile: Dockerfile
-    image: laravel-backend
-    container_name: laravel_backend
+    image: laravel-app
+    container_name: laravel_app
     ports:
       - "8000:80"
     volumes:
-      - ./backend:/var/www/html
+      - .:/var/www/html
     networks:
       - app-network
     environment:
@@ -20,19 +20,6 @@ services:
       - DB_DATABASE=your_database
       - DB_USERNAME=your_username
       - DB_PASSWORD=your_password
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    image: react-frontend
-    container_name: react_frontend
-    ports:
-      - "3000:3000"
-    volumes:
-      - ./frontend:/app
-    networks:
-      - app-network
 
   db:
     image: mysql:5.7
